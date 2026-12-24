@@ -1,0 +1,17 @@
+services:
+  neurobox:
+    build: .
+    ports:
+      # Only this computer can open the game. Set NEUROBOX_BIND=0.0.0.0 to let
+      # others in, and set NEUROBOX_HOST_KEY when you do.
+      - "${NEUROBOX_BIND:-127.0.0.1}:${NEUROBOX_PORT:-8080}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      NEURO_SDK_WS_URL: ${NEURO_SDK_WS_URL:-ws://host.docker.internal:8000}
+      NEUROBOX_MOCK: ${NEUROBOX_MOCK:-}
+      NEUROBOX_BOTS: ${NEUROBOX_BOTS:-9}
+      NEUROBOX_GAMES: ${NEUROBOX_GAMES:-}
+      NEUROBOX_HOST_KEY: ${NEUROBOX_HOST_KEY:-}
+      NEUROBOX_BLOCKED_WORDS: ${NEUROBOX_BLOCKED_WORDS:-}
+      NEUROBOX_NEURO_TIMEOUT: ${NEUROBOX_NEURO_TIMEOUT:-60}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroBox</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ffc83d'/><circle cx='16' cy='16' r='10' fill='%23e8327c'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="show">
+    <header>
+      <div>
+        <h1 id="title">NeuroBox</h1>
+        <p id="subtitle"></p>
+      </div>
+      <p id="timer" role="timer" hidden></p>
+    </header>
+    <!-- One screen, two layers: the minigame up close, and everybody from afar. -->
+    <div id="screen">
+      <div id="gears" aria-hidden="true"></div>
+      <div id="frame">
+        <div id="arena">
+          <div id="board"></div>
+          <div id="focus" aria-live="polite"></div>
+        </div>
+      </div>
+      <div id="pins" aria-hidden="true">
+        <i class="pin turtle">🐢</i><i class="pin heart">♥</i><i class="pin word">NEURO<br>BOX</i><i class="pin cookie-pin">🍪</i>
+        <i class="love">♥</i><i class="love">♥</i><i class="love">♥</i>
+      </div>
+    </div>
+  </main>
+
+  <aside>
+    <div id="panel">
+      <p id="left"><b></b> <span></span></p>
+      <form id="join">
+        <label for="name">Nickname</label>
+        <input id="name" maxlength="16" autocomplete="off">
+        <button>Join the show</button>
+      </form>
+      <p id="you" hidden></p>
+      <div id="host" hidden>
+        <button id="start" type="button">Start the show</button>
+        <button id="skip" type="button" class="quiet">Skip ahead</button>
+      </div>
+      <button id="mute" type="button" class="quiet"></button>
+    </div>
+    <!-- Neuro's spot. Open the page as /#stream to leave it empty for her model. -->
+    <div id="neuro">
+      <p id="bubble" aria-live="polite" hidden></p>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 12V5" class="wire"/><circle cx="32" cy="4" r="3.5" class="bulb"/>
+        <rect x="5" y="11" width="54" height="42" rx="15" class="face"/>
+        <rect x="12" y="19" width="40" height="25" rx="9" class="screen"/>
+        <rect x="21" y="26" width="6" height="11" rx="3" class="eye"/><rect x="37" y="26" width="6" height="11" rx="3" class="eye"/>
+      </svg>
+      <p id="neuro-name"></p>
+    </div>
+  </aside>
+  <p id="toast" role="alert" hidden></p>
+  <script src="bakery.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
